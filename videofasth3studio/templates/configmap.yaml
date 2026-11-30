@@ -6,8 +6,6 @@ metadata:
 data:
   nginx.conf: |
 {{ .Files.Get "files/nginx.conf" | indent 4 }}
-  workflow.json: |
-{{ .Files.Get "files/workflow.json" | indent 4 }}
   app.json: |
 {{ .Files.Get "files/comfy-ext/app.json" | indent 4 }}
   comfy-ext-init.py: |
@@ -20,8 +18,12 @@ data:
 {{ .Files.Get "files/extra_model_paths.yaml" | indent 4 }}
   studio.json: |
 {{ .Files.Get "files/studio.json" | indent 4 }}
+  workflow.json: |
+{{ .Files.Get "files/workflow.json" | indent 4 }}
   studio-__init__.py: |
 {{ .Files.Get "files/comfy-ext/studio/__init__.py" | indent 4 }}
+  studio-cleanup_posters.py: |
+{{ .Files.Get "files/comfy-ext/studio/cleanup_posters.py" | indent 4 }}
   studio-directory.py: |
 {{ .Files.Get "files/comfy-ext/studio/directory.py" | indent 4 }}
   studio-graph.py: |
@@ -34,12 +36,12 @@ data:
 {{ .Files.Get "files/comfy-ext/studio/projects.py" | indent 4 }}
   studio-store.py: |
 {{ .Files.Get "files/comfy-ext/studio/store.py" | indent 4 }}
+  hooklib-h3_estimator.py: |
+{{ .Files.Get "files/comfy-ext/studio/hooklib/h3_estimator.py" | indent 4 }}
   studio-app_hooks.py: |
 {{ .Files.Get "files/comfy-ext/studio/app_hooks.py" | indent 4 }}
   flow-t2v.api.json: |
 {{ .Files.Get "files/flows/t2v.api.json" | indent 4 }}
-  flow-t2v.json: |
-{{ .Files.Get "files/flows/t2v.json" | indent 4 }}
   flow-i2v.api.json: |
 {{ .Files.Get "files/flows/i2v.api.json" | indent 4 }}
   flow-i2v.json: |

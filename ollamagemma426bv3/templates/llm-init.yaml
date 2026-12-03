@@ -165,6 +165,14 @@ spec:
             - name: MODEL_SUPPORTS
               value: "{{ $modelSupports }}"
 {{- end }}
+{{- with $oe.MODEL_REASONING_EFFORT }}
+            - name: MODEL_REASONING_EFFORT
+              value: {{ . | quote }}
+{{- end }}
+{{- with $oe.MODEL_REASONING_EFFORT_DEFAULT }}
+            - name: MODEL_REASONING_EFFORT_DEFAULT
+              value: {{ . | quote }}
+{{- end }}
             - name: PORT
               value: "8090"
             - name: LOG_LEVEL

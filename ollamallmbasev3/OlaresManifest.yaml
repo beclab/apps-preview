@@ -110,6 +110,11 @@ spec:
   locale:
     - en-US
     - zh-CN
+    - de-DE
+    - es-ES
+    - it-IT
+    - fr-FR
+    - ja-JP
   license:
     - text: MIT
       url: https://github.com/ollama/ollama#MIT-1-ov-file

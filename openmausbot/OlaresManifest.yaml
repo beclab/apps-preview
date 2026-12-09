@@ -2,7 +2,7 @@ apiVersion: v3
 entrances:
 - authLevel: private
   host: openmausbot
-  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  icon: https://cdn.olares.com/images/2026/12/0efaf68c4caff427833b3517b12d66ad.png
   name: openmausbot
   openMethod: default
   port: 8080
@@ -13,11 +13,11 @@ metadata:
   - AI
   - Productivity_v112
   - agents
-  description: Chat with your Olares model and keep each task in its own conversation.
-  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  description: Chat with your Olares model and keep each task in its own conversation
+  icon: https://cdn.olares.com/images/2026/12/0efaf68c4caff427833b3517b12d66ad.png
   name: openmausbot
   title: OpenMausBot
-  version: 0.0.5
+  version: 0.0.6
 olaresManifest.type: app
 olaresManifest.version: 0.12.0
 options:
@@ -44,10 +44,16 @@ spec:
   submitter: harveyff
   locale:
     - en-US
-  featuredImage: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
+    - zh-CN
+    - ja-JP
+    - de-DE
+    - es-ES
+    - fr-FR
+    - it-IT
+  featuredImage: https://cdn.olares.com/images/2026/12/52f8752e4900f2511e6f07adebf0755b.webp
   promoteImage:
-    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
-    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/threads.webp
+    - https://cdn.olares.com/images/2026/12/52f8752e4900f2511e6f07adebf0755b.webp
+    - https://cdn.olares.com/images/2026/12/0ea5936281ee3f328d5679703c03b1cf.webp
   fullDescription: |-
     OpenMausBot gives you a private workspace for conversations with AI bots. Start a thread for a task, ask follow-up questions, and reopen the thread later with its messages and results intact.
 

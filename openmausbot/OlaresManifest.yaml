@@ -1,0 +1,63 @@
+apiVersion: v3
+entrances:
+- authLevel: private
+  host: openmausbot
+  icon: https://raw.githubusercontent.com/milind-soni/OpenMausBot/181d94661c3744f84735700852678ddc36cb7a9c/public/app-icon-192.png
+  name: openmausbot
+  openMethod: default
+  port: 8080
+  title: OpenMausBot
+metadata:
+  appid: openmausbot
+  categories:
+  - Utilities
+  description: A private workspace for chatting with AI bots and running agent tools.
+  icon: https://raw.githubusercontent.com/milind-soni/OpenMausBot/181d94661c3744f84735700852678ddc36cb7a9c/public/app-icon-192.png
+  name: openmausbot
+  title: OpenMausBot
+  version: 0.0.4
+olaresManifest.type: app
+olaresManifest.version: 0.12.0
+options:
+  apiTimeout: 0
+  appScope: {}
+  dependencies:
+  - mandatory: true
+    name: olares
+    selfRely: false
+    type: system
+    version: '>=1.12.6-0'
+  oidc: {}
+  resetCookie: {}
+  shared: false
+  upload: {}
+  websocket: {}
+overlayGateway:
+  enable: false
+permission:
+  appData: true
+spec:
+  accelerator:
+  - limitedCpu: 4200m
+    limitedDisk: 12Gi
+    limitedMemory: 4352Mi
+    mode: cpu
+    requiredCpu: 550m
+    requiredDisk: 3Gi
+    requiredMemory: 576Mi
+  hardware:
+    cpu: {}
+    gpu: {}
+  runAsInternal: false
+  runAsUser: true
+  supportArch:
+  - amd64
+  supportClient: {}
+  versionName: 0.1.200
+tailscale: {}
+workloadReplicas:
+  openmausbot: 1
+
+
+
+

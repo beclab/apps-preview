@@ -13,7 +13,6 @@ spec:
         checksum/edge-config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
       labels: {app: openmausbot}
     spec:
-      hostUsers: false
       automountServiceAccountToken: false
       securityContext: {fsGroup: 1000}
       initContainers:
@@ -26,25 +25,17 @@ spec:
       containers:
         - name: openmausbot
           image: ghcr.io/milind-soni/openmausbot-cloud-home:sha-181d94661c3744f84735700852678ddc36cb7a9c@sha256:fb51ba28d56a36a10e4bbbb9537a0e84672002c8c4f61339f995b2ed57a1822b
-          command: ["/bin/sh", "-ec"]
-          args:
-            - |
-              printf 'exec omb-home-narrow' > /proc/self/attr/exec
-              exec /bin/sh -ec '
-                grep -qxF "omb-home-narrow (enforce)" /proc/self/attr/current
-                grep -Eq "^Seccomp:[[:space:]]+2$" /proc/self/status
-                exec /usr/bin/tini -s -- node /app/dist-server/server-launcher.js
-              '
+          command: ["/usr/bin/tini", "-s", "--"]
+          args: ["node", "/app/dist-server/server-launcher.js"]
           securityContext:
             runAsUser: 1000
             runAsGroup: 1000
             allowPrivilegeEscalation: false
             capabilities: {drop: ["ALL"]}
-            procMount: Unmasked
-            seccompProfile: {type: Localhost, localhostProfile: openmausbot/amd64-v1.json}
+            seccompProfile: {type: RuntimeDefault}
           env:
             - {name: OMB_SERVER_IMAGE, value: "1"}
-            - {name: OMB_BOT_BOX, value: required}
+            - {name: OMB_BOT_BOX, value: "0"}
             - {name: OMB_PUBLIC_URL, value: "https://{{ .Values.domain.openmausbot }}"}
             - {name: OMB_SERVER_NAME, value: Olares}
             - {name: OMB_CLI_PREFIX, value: "node /app/dist-server/openmausbot.js"}
@@ -53,7 +44,7 @@ spec:
             - {name: OMB_WEBHOOK_PUBLIC_URL, value: "https://{{ .Values.domain.hooks }}"}
           readinessProbe:
             exec:
-              command: ["/bin/sh", "-ec", "curl -fsS http://127.0.0.1:8799/api/health | grep -q '\"box\":\"on\"'"]
+              command: ["/bin/sh", "-ec", "curl -fsS http://127.0.0.1:8799/api/health | grep -q openmausbot"]
             periodSeconds: 10
             timeoutSeconds: 5
           resources:

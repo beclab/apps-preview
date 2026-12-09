@@ -18,3 +18,11 @@ docker run --rm --platform linux/amd64 --network none \
   gcc -O2 -Wall -Werror -shared -fPIC /qa/no-exec.c -o /qa/no-exec.rebuilt.so
 cmp no-exec.so no-exec.rebuilt.so
 ```
+
+## Verify workspace recovery
+
+Use a disposable installation with its own application data. Pair the upstream web interface, create a bot and start a conversation with a unique batch code. Ask it to count 12 boxes of four items, then reserve six. Record the bot, task and thread IDs. Save the IDs, timestamps, roles and text of the two requests and two replies returned by the thread history API.
+
+Restart only the disposable application through Olares Market. Confirm that the new Pod UID differs and that the same bot lists the original task. Open that task in the web interface and compare its history with the saved four records. Ask it to ship five more without repeating the batch code or previous total. The reply should identify the original batch and 37 remaining items. Confirm that the original four records are intact and exactly two records were appended.
+
+For automated turns, pass a stable, distinct `--send-id` for each logical request to the upstream CLI, including when creating the task with `--task new`. Reuse that ID on retries. Match tasks by ID because the UI can open a different conversation by default.

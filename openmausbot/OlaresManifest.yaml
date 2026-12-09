@@ -19,6 +19,7 @@ metadata:
   categories:
   - AI
   - Productivity_v112
+  - agents
   description: A private workspace for chatting with AI bots and running agent tools.
   icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
   name: openmausbot

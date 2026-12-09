@@ -1,0 +1,93 @@
+apiVersion: v3
+entrances:
+- authLevel: private
+  host: openmausbot
+  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  name: openmausbot
+  openMethod: default
+  port: 8080
+  title: OpenMausBot
+metadata:
+  appid: openmausbot
+  categories:
+  - AI
+  - Productivity_v112
+  - agents
+  description: Chat with your Olares model and keep each task in its own conversation.
+  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  name: openmausbot
+  title: OpenMausBot
+  version: 0.0.5
+olaresManifest.type: app
+olaresManifest.version: 0.12.0
+options:
+  apiTimeout: 0
+  dependencies:
+  - mandatory: true
+    name: olares
+    selfRely: false
+    type: system
+    version: '>=1.12.6-0'
+  oidc: {}
+  resetCookie: {}
+  shared: false
+  upload: {}
+  websocket: {}
+overlayGateway:
+  enable: false
+permission:
+  appData: true
+spec:
+  developer: Milind Soni
+  website: https://github.com/milind-soni/OpenMausBot
+  sourceCode: https://github.com/milind-soni/OpenMausBot
+  submitter: harveyff
+  locale:
+    - en-US
+  featuredImage: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
+  promoteImage:
+    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
+    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/threads.webp
+  fullDescription: |-
+    OpenMausBot gives you a private workspace for conversations with AI bots. Start a thread for a task, ask follow-up questions, and reopen the thread later with its messages and results intact.
+
+    Connect an installed Olares model or agent that supports OpenAI-compatible text chat. During installation, enter the first label of its HTTPS entrance and the model ID. Add a bearer token if the endpoint requires one.
+
+    This edition supports text conversations. Local shell commands, command-based MCP tools, and browser control are disabled.
+  accelerator:
+  - limitedCpu: 4200m
+    limitedDisk: 12Gi
+    limitedMemory: 4352Mi
+    mode: cpu
+    requiredCpu: 550m
+    requiredDisk: 3Gi
+    requiredMemory: 576Mi
+  hardware:
+    cpu: {}
+    gpu: {}
+  runAsInternal: false
+  runAsUser: true
+  supportArch:
+  - amd64
+  supportClient: {}
+  versionName: 0.1.200
+tailscale: {}
+workloadReplicas:
+  openmausbot: 1
+envs:
+- envName: MODEL_ENTRANCE
+  type: string
+  required: true
+  editable: true
+  applyOnChange: true
+  regex: ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$
+- envName: MODEL_ID
+  type: string
+  required: true
+  editable: true
+  applyOnChange: true
+- envName: MODEL_KEY
+  type: password
+  required: false
+  editable: true
+  applyOnChange: true

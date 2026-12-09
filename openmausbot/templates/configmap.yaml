@@ -13,9 +13,12 @@ data:
       route {
         @wrongHost not host {{ .Values.domain.openmausbot }}
         respond @wrongHost 421
-        handle /hooks/* {
-          reverse_proxy unix//run/openmausbot/hooks.sock
+        @executionSettings {
+          not method GET HEAD
+          path /api/instances /api/instances/* /api/mcp/* /api/cli-test /api/internal/computer/* /api/internal/browser/*
         }
+        respond @executionSettings 403
+        respond /hooks/* 403
         handle {
           reverse_proxy unix//run/openmausbot/http.sock {
             header_up X-Forwarded-Proto https
@@ -23,15 +26,5 @@ data:
             flush_interval -1
           }
         }
-      }
-    }
-    :8081 {
-      route {
-        @wrongHost not host {{ .Values.domain.hooks }}
-        respond @wrongHost 421
-        handle /hooks/* {
-          reverse_proxy unix//run/openmausbot/hooks.sock
-        }
-        respond 404
       }
     }

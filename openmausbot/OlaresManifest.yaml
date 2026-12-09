@@ -7,24 +7,18 @@ entrances:
   openMethod: default
   port: 8080
   title: OpenMausBot
-- authLevel: public
-  host: openmausbot
-  icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
-  invisible: true
-  name: hooks
-  port: 8081
-  title: OpenMausBot Webhooks
 metadata:
   appid: openmausbot
   categories:
   - AI
   - Productivity_v112
   - agents
-  description: A private workspace for chatting with AI bots and running agent tools.
+  description: Chat privately using an installed Olares model or compatible agent
+    in the OpenMausBot workspace.
   icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
   name: openmausbot
   title: OpenMausBot
-  version: 0.0.4
+  version: 0.0.5
 olaresManifest.type: app
 olaresManifest.version: 0.12.0
 options:
@@ -65,3 +59,20 @@ spec:
 tailscale: {}
 workloadReplicas:
   openmausbot: 1
+envs:
+- envName: MODEL_ENTRANCE
+  type: string
+  required: true
+  editable: true
+  applyOnChange: true
+  regex: ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$
+- envName: MODEL_ID
+  type: string
+  required: true
+  editable: true
+  applyOnChange: true
+- envName: MODEL_KEY
+  type: password
+  required: false
+  editable: true
+  applyOnChange: true

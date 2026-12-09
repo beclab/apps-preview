@@ -25,3 +25,13 @@ data:
         }
       }
     }
+    :8081 {
+      route {
+        @wrongHost not host {{ .Values.domain.hooks }}
+        respond @wrongHost 421
+        handle /hooks/* {
+          reverse_proxy unix//run/openmausbot/hooks.sock
+        }
+        respond 404
+      }
+    }

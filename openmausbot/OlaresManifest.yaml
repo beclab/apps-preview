@@ -2,17 +2,25 @@ apiVersion: v3
 entrances:
 - authLevel: private
   host: openmausbot
-  icon: https://raw.githubusercontent.com/milind-soni/OpenMausBot/181d94661c3744f84735700852678ddc36cb7a9c/public/app-icon-192.png
+  icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
   name: openmausbot
   openMethod: default
   port: 8080
   title: OpenMausBot
+- authLevel: public
+  host: openmausbot
+  icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
+  invisible: true
+  name: hooks
+  port: 8081
+  title: OpenMausBot Webhooks
 metadata:
   appid: openmausbot
   categories:
-  - Utilities
+  - AI
+  - Productivity_v112
   description: A private workspace for chatting with AI bots and running agent tools.
-  icon: https://raw.githubusercontent.com/milind-soni/OpenMausBot/181d94661c3744f84735700852678ddc36cb7a9c/public/app-icon-192.png
+  icon: https://app.cdn.olares.com/appstore/default/defaulticon.webp
   name: openmausbot
   title: OpenMausBot
   version: 0.0.4
@@ -20,7 +28,6 @@ olaresManifest.type: app
 olaresManifest.version: 0.12.0
 options:
   apiTimeout: 0
-  appScope: {}
   dependencies:
   - mandatory: true
     name: olares
@@ -57,7 +64,3 @@ spec:
 tailscale: {}
 workloadReplicas:
   openmausbot: 1
-
-
-
-

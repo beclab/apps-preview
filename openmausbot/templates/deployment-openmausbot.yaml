@@ -50,6 +50,7 @@ spec:
             - {name: OMB_CLI_PREFIX, value: "node /app/dist-server/openmausbot.js"}
             - {name: OMB_TUNNEL_SOCKET, value: /run/openmausbot/http.sock}
             - {name: OMB_WEBHOOK_SOCKET, value: /run/openmausbot/hooks.sock}
+            - {name: OMB_WEBHOOK_PUBLIC_URL, value: "https://{{ .Values.domain.hooks }}"}
           readinessProbe:
             exec:
               command: ["/bin/sh", "-ec", "curl -fsS http://127.0.0.1:8799/api/health | grep -q '\"box\":\"on\"'"]
@@ -65,11 +66,17 @@ spec:
         - name: edge
           image: ghcr.io/milind-soni/openmausbot-cloud-home:sha-181d94661c3744f84735700852678ddc36cb7a9c@sha256:fb51ba28d56a36a10e4bbbb9537a0e84672002c8c4f61339f995b2ed57a1822b
           command: ["/usr/local/bin/caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
-          securityContext: {runAsUser: 1000, runAsGroup: 1000, allowPrivilegeEscalation: false}
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
           env:
             - {name: XDG_CONFIG_HOME, value: /tmp}
           ports:
             - {name: http, containerPort: 8080}
+            - {name: hooks, containerPort: 8081}
           readinessProbe:
             httpGet:
               path: /
@@ -91,7 +98,3 @@ spec:
         - {name: shm, emptyDir: {medium: Memory, sizeLimit: 512Mi}}
         - name: proxy-config
           configMap: {name: openmausbot-edge}
-
-
-
-

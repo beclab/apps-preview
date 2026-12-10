@@ -6,7 +6,7 @@ The private entrance serves the upstream interface. Bots use the configured Olar
 
 The official server runs as UID 1000 and loads a chart-supplied Linux amd64 seccomp filter. It denies execve and execveat for the server and its descendants, including command MCP. The startup probe checks that the library is mapped and that executing pwd fails with EPERM before loading the upstream server. OMB_TEST_SEALED_PATH skips upstream CLI discovery through a login shell. The separate edge proxy does not load the filter.
 
-Version 0.0.5 starts a clean workspace under the application's api-home directory. The previous home directory is retained for rollback. Legacy credentials, conversations, tools, and routines are not imported.
+Chart 0.0.5 introduced the `api-home` workspace, which Chart 0.0.6 also uses. When moving from the older `home` layout, the application starts with a clean workspace and retains `home` for rollback. The migration does not import legacy credentials, conversations, tools, or routines. Moving from 0.0.5 to 0.0.6 with application data retained reuses the existing `api-home` workspace.
 
 ## Reproduce the filter
 

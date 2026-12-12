@@ -1,3 +1,4 @@
+{{- $env := .Values.olaresEnv | default dict -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,16 +18,9 @@ spec:
     spec:
       automountServiceAccountToken: false
       securityContext: {fsGroup: 1000}
-      initContainers:
-        - name: init-permissions
-          image: beclab/aboveos-busybox:1.37.0
-          command: ["sh", "-ec", "mkdir -p /data/.openmausbot && chown 1000:1000 /data /data/.openmausbot"]
-          securityContext: {runAsUser: 0}
-          volumeMounts:
-            - {name: home, mountPath: /data}
       containers:
         - name: openmausbot
-          image: ghcr.io/milind-soni/openmausbot-cloud-home:sha-181d94661c3744f84735700852678ddc36cb7a9c@sha256:fb51ba28d56a36a10e4bbbb9537a0e84672002c8c4f61339f995b2ed57a1822b
+          image: beclab/milind-soni-openmausbot-cloud-home:v0.1.200
           command: ["node"]
           args: ["/opt/policy/start.mjs"]
           securityContext:
@@ -38,7 +32,7 @@ spec:
           env:
             - {name: OMB_TEST_SEALED_PATH, value: "1"}
             - {name: APP_HOST, value: {{ .Values.domain.openmausbot | quote }} }
-            - {name: MODEL_ENTRANCE, value: {{ .Values.olaresEnv.MODEL_ENTRANCE | default "" | quote }} }
+            - {name: MODEL_ENTRANCE, value: {{ $env.MODEL_ENTRANCE | default "" | quote }} }
             - name: OPENAI_COMPAT_API_KEY
               valueFrom:
                 secretKeyRef: {name: openmausbot-model, key: token}
@@ -60,12 +54,13 @@ spec:
             limits: {cpu: "4", memory: 4Gi}
           volumeMounts:
             - {name: home, mountPath: /data}
+            - {name: workspace, mountPath: /data/.openmausbot}
             - {name: edge, mountPath: /run/openmausbot}
             - {name: policy, mountPath: /opt/policy, readOnly: true}
             - {name: policy, mountPath: /data/.openmausbot/config.json, subPath: config.json, readOnly: true}
             - {name: shm, mountPath: /dev/shm}
         - name: edge
-          image: ghcr.io/milind-soni/openmausbot-cloud-home:sha-181d94661c3744f84735700852678ddc36cb7a9c@sha256:fb51ba28d56a36a10e4bbbb9537a0e84672002c8c4f61339f995b2ed57a1822b
+          image: beclab/milind-soni-openmausbot-cloud-home:v0.1.200
           command: ["/usr/local/bin/caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
           securityContext:
             runAsUser: 1000
@@ -94,6 +89,12 @@ spec:
         - name: home
           hostPath:
             path: "{{ .Values.userspace.appData }}/api-home"
+            type: DirectoryOrCreate
+        # Declare the nested workspace separately so Olares prepares it for UID 1000
+        # before Kubernetes mounts the read-only config.json inside it.
+        - name: workspace
+          hostPath:
+            path: "{{ .Values.userspace.appData }}/api-home/.openmausbot"
             type: DirectoryOrCreate
         - {name: edge, emptyDir: {}}
         - {name: shm, emptyDir: {medium: Memory, sizeLimit: 512Mi}}

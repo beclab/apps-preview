@@ -2,7 +2,7 @@ apiVersion: v3
 entrances:
 - authLevel: private
   host: openmausbot
-  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  icon: https://cdn.olares.com/images/2026/12/0efaf68c4caff427833b3517b12d66ad.png
   name: openmausbot
   openMethod: default
   port: 8080
@@ -13,11 +13,11 @@ metadata:
   - AI
   - Productivity_v112
   - agents
-  description: Chat with your Olares model and keep each task in its own conversation.
-  icon: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/OpenMausBot.png
+  description: Chat with your Olares model and keep each task in its own conversation
+  icon: https://cdn.olares.com/images/2026/12/0efaf68c4caff427833b3517b12d66ad.png
   name: openmausbot
   title: OpenMausBot
-  version: 0.0.5
+  version: 0.0.7
 olaresManifest.type: app
 olaresManifest.version: 0.12.0
 options:
@@ -27,7 +27,11 @@ options:
     name: olares
     selfRely: false
     type: system
-    version: '>=1.12.6-0'
+    version: '>=1.12.7'
+  - name: router
+    type: application
+    version: '>=1.0.0'
+    mandatory: false
   oidc: {}
   resetCookie: {}
   shared: false
@@ -41,17 +45,23 @@ spec:
   developer: Milind Soni
   website: https://github.com/milind-soni/OpenMausBot
   sourceCode: https://github.com/milind-soni/OpenMausBot
-  submitter: harveyff
+  submitter: Olares
   locale:
     - en-US
-  featuredImage: https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
+    - zh-CN
+    - ja-JP
+    - de-DE
+    - es-ES
+    - fr-FR
+    - it-IT
+  featuredImage: https://cdn.olares.com/images/2026/12/52f8752e4900f2511e6f07adebf0755b.webp
   promoteImage:
-    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/workspace.webp
-    - https://raw.githubusercontent.com/harveyff/apps-preview/25639f39e185d4f8b85d7b72ea5cd2ce1212a5d3/openmausbot/market-assets/threads.webp
+    - https://cdn.olares.com/images/2026/12/52f8752e4900f2511e6f07adebf0755b.webp
+    - https://cdn.olares.com/images/2026/12/0ea5936281ee3f328d5679703c03b1cf.webp
   fullDescription: |-
     OpenMausBot gives you a private workspace for conversations with AI bots. Start a thread for a task, ask follow-up questions, and reopen the thread later with its messages and results intact.
 
-    Connect an installed Olares model or agent that supports OpenAI-compatible text chat. During installation, enter the first label of its HTTPS entrance and the model ID. Add a bearer token if the endpoint requires one.
+    Chat uses Olares Router’s default-chat route automatically. To use a different model or connect directly to an installed model service, edit the model settings in Olares.
 
     This edition supports text conversations. Local shell commands, command-based MCP tools, and browser control are disabled.
   accelerator:
@@ -76,17 +86,21 @@ workloadReplicas:
   openmausbot: 1
 envs:
 - envName: MODEL_ENTRANCE
+  description: "Leave blank to use the shared Olares Router entrance. Router needs an available default chat model. For a direct endpoint such as https://abc123.alice.olares.com, enter abc123. The endpoint must accept API requests without interactive sign-in."
   type: string
-  required: true
+  required: false
   editable: true
   applyOnChange: true
-  regex: ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$
+  regex: ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)?$
 - envName: MODEL_ID
+  description: "Defaults to the Router default-chat route. To override it, enter the full model ID recognized by the selected endpoint."
+  default: default-chat
   type: string
-  required: true
+  required: false
   editable: true
   applyOnChange: true
 - envName: MODEL_KEY
+  description: "Leave blank for the standard Olares Router connection. For a direct HTTPS entrance, enter a bearer key if the endpoint requires one."
   type: password
   required: false
   editable: true

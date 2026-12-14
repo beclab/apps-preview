@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: suparagent-bootstrap
+  namespace: {{ .Release.Namespace }}
+data:
+  # The server image ships neither file, so the update check falls back to an old
+  # hardcoded version and reports the running release as an update.
+  compose.yaml: ""
+  CHANGELOG.md: |
+    ## {{ .Chart.AppVersion }}
+  init_key.py: |-
+    {{- required "missing init_key.py" (.Files.Get "files/init_key.py") | nindent 4 }}
+  init_owner.py: |-
+    {{- required "missing init_owner.py" (.Files.Get "files/init_owner.py") | nindent 4 }}
+  install_claude.py: |-
+    {{- required "missing install_claude.py" (.Files.Get "files/install_claude.py") | nindent 4 }}
+  olares_defaults.py: |-
+    {{- required "missing olares_defaults.py" (.Files.Get "files/olares_defaults.py") | nindent 4 }}

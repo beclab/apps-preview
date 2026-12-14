@@ -4,6 +4,8 @@ metadata:
 
 spec:
   upgradeDescription: |
+    `MODEL_MODE` include ora Rerank per ordinare i documenti per pertinenza.
+
     Aggiorna la console dei modelli (llm-init) da v1.5.0 a v1.7.29. Durante l’aggiornamento, le impostazioni e lo stato di esecuzione della console vengono copiati in `appCommon/llm-init-run/<release>`. I modelli scaricati rimangono in `appCommon/huggingface`.
 
   fullDescription: |
@@ -13,7 +15,7 @@ spec:
     **Guida alle variabili d'ambiente**
     - `MODEL_SOURCE`: `hf://<repo> --include <file>.gguf`. Origine da cui viene scaricato il modello. Per i file suddivisi, includere solo la prima parte. Per i modelli visione-linguaggio, aggiungere il proiettore con una virgola, ad esempio `hf://<repo> --include model.gguf,hf://<repo> --include mmproj-F16.gguf`.
     - `MODEL_NAME`: `owner/repo:quant`. Nome del modello nel formato `owner/repo:quant`, ad esempio `unsloth/Qwen3.5-2B-GGUF:UD-Q4_K_XL`. Viene usato anche come alias OpenAI.
-    - `MODEL_MODE`: `chat` o `embedding`. Se si sceglie embedding, il chart aggiunge `--embedding` automaticamente.
+    - `MODEL_MODE`: `chat`, `embedding` o `rerank`. Se si sceglie embedding, il chart aggiunge `--embedding` automaticamente. Per `rerank`, usa un modello di riordinamento e aggiungi `--reranking` a `ENGINE_ARGS`.
     - `MODEL_SUPPORTS`: opzioni di capacità del modello (Vision / Tools / Thinking / None). Scegliere ciò che il modello supporta. È obbligatorio.
     - `ENGINE_ARGS`: `-c 8192 -ngl all -fa on`. Opzioni aggiuntive di llama.cpp, come `-c 8192 -ngl all -fa on`. Per usare tutta la GPU, aggiungere `-ngl all`. Si possono usare anche valori come `LLAMA_ARG_*=val`.
     - `LOG_LEVEL`: `debug`, `info`, `warn` o `error`. Livello di log. Scegliere `debug`, `info`, `warn` o `error`.

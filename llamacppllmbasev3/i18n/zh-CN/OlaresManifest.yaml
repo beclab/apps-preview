@@ -4,6 +4,8 @@ metadata:
 
 spec:
   upgradeDescription: |
+    `MODEL_MODE` 新增 Rerank 选项，可按相关性对文档重新排序。
+
     模型控制台（llm-init）从 v1.5.0 升级至 v1.7.29。升级时会将已有的控制台配置和运行状态复制到 `appCommon/llm-init-run/<release>`。已下载的模型文件仍保存在 `appCommon/huggingface`。
 
   fullDescription: |
@@ -13,7 +15,7 @@ spec:
     **环境变量设置指南**
     - `MODEL_SOURCE`：`hf://<repo> --include <file>.gguf`。模型下载源。对于分割模型文件，只需包含第一部分；对于多模态（视觉-语言）模型，逗号分隔追加投影文件，如 `hf://<repo> --include model.gguf,hf://<repo> --include mmproj-F16.gguf`。
     - `MODEL_NAME`：`owner/repo:quant`。您的模型名称，格式如 `owner/repo:quant`，例如 `unsloth/Qwen3.5-2B-GGUF:UD-Q4_K_XL`。此项也作为 OpenAI 别名。
-    - `MODEL_MODE`：`chat` 或 `embedding`。如选 embedding，图表会自动添加 `--embedding` 参数。
+    - `MODEL_MODE`：`chat`、`embedding` 或 `rerank`。如选 embedding，图表会自动添加 `--embedding` 参数。选择 `rerank` 时，请使用重排模型，并在 `ENGINE_ARGS` 中加入 `--reranking`。
     - `MODEL_SUPPORTS`：模型能力选项（Vision / Tools / Thinking / None）。请选择您的模型支持的功能，必填。
     - `ENGINE_ARGS`：`-c 8192 -ngl all -fa on`。如需完全利用 GPU，请加 `-ngl all`。也可用如 `LLAMA_ARG_*=val` 的参数。
     - `LOG_LEVEL`：`debug`、`info`、`warn` 或 `error`。日志等级，请从上述选项中选择。

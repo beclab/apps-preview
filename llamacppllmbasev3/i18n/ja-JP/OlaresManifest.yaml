@@ -4,6 +4,8 @@ metadata:
 
 spec:
   upgradeDescription: |
+    `MODEL_MODE` に、関連度順に文書を並べ替える Rerank を追加しました。
+
     モデルコンソール（llm-init）を v1.5.0 から v1.7.29 に更新します。アップグレード時に既存のコンソール設定と実行状態を `appCommon/llm-init-run/<release>` にコピーします。ダウンロード済みのモデルは引き続き `appCommon/huggingface` に保存されます。
 
   fullDescription: |
@@ -13,7 +15,7 @@ spec:
     **環境変数の設定**
     - `MODEL_SOURCE`: `hf://<repo> --include <file>.gguf`。モデルのダウンロード元です。分割ファイルでは最初の部分だけを含めます。視覚言語モデルでは、カンマでプロジェクタを追加します。例: `hf://<repo> --include model.gguf,hf://<repo> --include mmproj-F16.gguf`。
     - `MODEL_NAME`: `owner/repo:quant`。`owner/repo:quant`形式のモデル名です。例: `unsloth/Qwen3.5-2B-GGUF:UD-Q4_K_XL`。OpenAIの別名としても使われます。
-    - `MODEL_MODE`: `chat`または`embedding`。embeddingを選ぶと、Chartが`--embedding`を自動で追加します。
+    - `MODEL_MODE`: `chat`、`embedding`または`rerank`。embeddingを選ぶと、Chartが`--embedding`を自動で追加します。`rerank` を選ぶ場合はリランクモデルを使用し、`ENGINE_ARGS` に `--reranking` を追加してください。
     - `MODEL_SUPPORTS`: モデルの能力オプション（Vision / Tools / Thinking / None）。モデルが対応するものを選びます。必須です。
     - `ENGINE_ARGS`: `-c 8192 -ngl all -fa on`。llama.cppの追加オプションです。例: `-c 8192 -ngl all -fa on`。GPUをすべて使うには`-ngl all`を追加します。`LLAMA_ARG_*=val`のような値も使えます。
     - `LOG_LEVEL`: `debug`、`info`、`warn`、または`error`。ログレベルです。`debug`、`info`、`warn`、`error`から選びます。

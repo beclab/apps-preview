@@ -1,37 +1,32 @@
 metadata:
-  title: Hermes Agent 2
-  description: "Discutez avec Hermes Agent et traitez vos fichiers via Olares Router."
+  title: Hermes Agent
+  description: "Assistant IA pour analyser des fichiers, exécuter des scripts et automatiser des tâches"
 spec:
   fullDescription: |
-    Lancez l’import avec Lares ou Olares CLI. Sauvegardez vos données avant de commencer. Le profil actuel est remplacé et conservé pour la restauration. Les historiques restent distincts.
+    **Migration manuelle depuis Hermes Agent (Legacy)**
 
-    Installation indépendante avec son propre dossier de données. Les données de l’ancienne application ne sont ni importées automatiquement ni modifiées.
+    Lorsque vous installez Hermes Agent, vos données restent dans Hermes Agent (Legacy). Sauvegardez les données des deux applications, puis lancez manuellement la migration avec Lares ou Olares CLI à distance. L’importation remplace le profil de la nouvelle application et en conserve une copie pour la restauration. Les historiques de conversation ne sont pas fusionnés.
 
-    Inclut olares-cli et 12 compétences Olares. Après connexion facultative, l’agent et le code du bac à sable disposent des droits du compte. L’API de chat interne nécessite une activation et une nouvelle clé.
+    Hermes Agent peut résumer des documents, analyser des feuilles de calcul et transformer des tâches récurrentes en compétences réutilisables. Configurez `default-chat` dans Olares Router avant de commencer.
 
-    Hermes Agent 1.0.5 propose l’interface web officielle et un bac à sable SSH. Interrogez des PDF, analysez des feuilles de calcul, exécutez Python ou Node.js et convertissez des documents. L’environnement inclut la reconnaissance de texte (OCR), FFmpeg, LibreOffice, Homebrew, uv, pip et npm. Configurez d’abord default-chat dans Olares Router.
+    **Fonctionnalités principales**
 
-    Lors d’une nouvelle installation, Google Gemini, Hermes Mobile, QQ Bot et Weixin sont désactivés.
+    - Extraire le texte de pages numérisées, convertir des documents et traiter des fichiers audio ou vidéo.
+    - Exécuter des scripts Python ou Node.js dans le bac à sable SSH.
+    - Planifier des rapports périodiques et les recevoir dans une application de messagerie connectée.
 
-    **Terminal web intégré**
-    Dans la discussion Hermes, ouvrez la barre latérale droite, cliquez sur **+** et sélectionnez **Terminal**. Ce terminal permet de modifier les réglages de Hermes et de lire les identifiants. Exécutez uniquement des commandes fiables.
+    **Accès et autorisations**
 
-    - `hermes setup` — Ouvrir l’assistant de configuration
-    - `hermes setup agent` — Configurer uniquement l’agent
-    - `hermes config get model.default` — Afficher le modèle par défaut
-    - `hermes plugins list` — Lister les extensions
-    - `hermes plugins install qqbot --enable` — Installer et activer QQ Bot
+    Le terminal web permet de modifier les paramètres et de lire les identifiants. Le code du bac à sable peut accéder aux services internes et agir en votre nom. Si vous vous connectez à `olares-cli`, l’agent et les scripts peuvent utiliser les autorisations de votre compte. Utilisez uniquement des scripts, des compétences et des fichiers de confiance. Limitez l’accès à `Home` et `External` à vos besoins.
 
-    **Limites du bac à sable SSH**
-    Le code exécuté dans le bac à sable peut accéder aux services internes sans passer par la page de connexion d’Olares et contrôler Hermes Agent en votre nom. N’exécutez que des scripts et des compétences de confiance. Ne confiez pas à l’agent de fichiers de provenance inconnue. N’autorisez l’accès à Home et External qu’en cas de besoin.
+    Le bac à sable peut accéder aux réseaux privés et aux services du cluster sans passer par l’écran de connexion d’Olares.
 
-    L’application ne bloque pas l’accès aux réseaux privés, aux services du cluster ou aux points d’accès d’Olares.
+    **Guide de migration**
 
-    Lares: hermesagent → hermesagent2. Default to the English guide. Read drive/Data/hermesagent2/migration/README.md via Olares Files. Verify migrate.py against the market SHA256 before running. No extra Skill required. Use a 1200000 ms timeout.
-    MIGRATION_SHA256=86224ef8b6988b5d5500eedbf43951b52c58af1a3f8ec37e1508da48e4c7903a
+    Ouvrez `drive/Data/hermesagent2/migration/README.md` dans Olares Files. Avant d’exécuter `migrate.py`, vérifiez que l’empreinte SHA-256 du script correspond à la valeur ci-dessous.
+
+    `MIGRATION_SHA256=ae1f47c1d9ef5c97bc4822b1dd8eb2e388f62bd39f0040605bd3e081f924d8c4`
   upgradeDescription: |
-    **1.0.1**
-    La migration vérifie l’identifiant et la base de conversations de l’application d’origine, quelle que soit la version du chart source. Sauvegardez les deux applications avant le transfert.
+    **Si vous utilisez Hermes Agent (Legacy), vous devez transférer vos données manuellement.** Le nouveau Hermes Agent s’installe séparément et n’importe pas vos données automatiquement.
 
-    **1.0.0**
-    Installation indépendante avec son propre dossier de données. Les données de l’ancienne application ne sont ni importées automatiquement ni modifiées.
+    [Notes de version 1.0.5](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5)

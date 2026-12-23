@@ -1,37 +1,32 @@
 metadata:
-  title: Hermes Agent 2
-  description: "Mit Hermes Agent über Olares Router chatten und Dateien bearbeiten."
+  title: Hermes Agent
+  description: "KI-Assistent für Dateianalyse, Skriptausführung und automatisierte Aufgaben"
 spec:
   fullDescription: |
-    Starte den optionalen Import über Lares oder die Olares CLI. Sichere zuerst deine Daten. Das aktuelle Profil wird ersetzt und zur Wiederherstellung aufbewahrt. Verläufe werden nicht zusammengeführt.
+    **Manuelle Datenübertragung von Hermes Agent (Legacy)**
 
-    Eigenständige Installation mit eigenem Datenverzeichnis. Die Daten der bisherigen App werden weder automatisch importiert noch geändert.
+    Bei der Installation von Hermes Agent bleiben Ihre Daten in Hermes Agent (Legacy). Sichern Sie die Daten beider Apps und starten Sie die Übertragung manuell über Lares oder per Fernzugriff über die Olares CLI. Der Import ersetzt das Profil der neuen App und behält eine Kopie zur Wiederherstellung. Die Chatverläufe werden nicht zusammengeführt.
 
-    Enthält olares-cli und 12 Olares-Skills. Nach freiwilliger Anmeldung können Agent und Sandbox-Code die Kontorechte nutzen. Die interne Gateway-Chat-API erfordert eine Aktivierung und einen neuen Schlüssel.
+    Hermes Agent kann Dokumente zusammenfassen, Tabellen analysieren und wiederkehrende Aufgaben als wiederverwendbare Skills speichern. Richten Sie zuerst `default-chat` in Olares Router ein.
 
-    Hermes Agent 1.0.5 nutzt die offizielle Weboberfläche und eine SSH-Sandbox. Sie können PDF-Dateien auswerten, Tabellen analysieren, Python oder Node.js ausführen und Dokumente konvertieren. OCR, FFmpeg, LibreOffice, Homebrew, uv, pip und npm sind enthalten. Richten Sie zuerst default-chat in Olares Router ein.
+    **Funktionen**
 
-    Bei einer Neuinstallation sind Google Gemini, Hermes Mobile, QQ Bot und Weixin deaktiviert.
+    - Text aus gescannten Seiten extrahieren, Dokumente konvertieren und Audio- oder Videodateien bearbeiten.
+    - Python- oder Node.js-Skripte in der SSH-Sandbox ausführen.
+    - Regelmäßig Berichte erstellen lassen und in einer verbundenen Messaging-App empfangen.
 
-    **Integriertes Webterminal**
-    Öffnen Sie im Hermes-Chat die rechte Seitenleiste, klicken Sie auf **+** und wählen Sie **Terminal**. Hier können Sie Hermes-Einstellungen ändern und Zugangsdaten lesen. Führen Sie nur vertrauenswürdige Befehle aus.
+    **Zugriff und Berechtigungen**
 
-    - `hermes setup` — Einrichtungsassistenten öffnen
-    - `hermes setup agent` — Nur den Agenten konfigurieren
-    - `hermes config get model.default` — Standardmodell anzeigen
-    - `hermes plugins list` — Plugins auflisten
-    - `hermes plugins install qqbot --enable` — QQ Bot installieren und aktivieren
+    Über das Webterminal lassen sich Einstellungen ändern und Zugangsdaten lesen. Code in der Sandbox kann auf interne Dienste zugreifen und in Ihrem Namen handeln. Nach der Anmeldung bei `olares-cli` können der Agent und Skripte die Berechtigungen Ihres Kontos nutzen. Verwenden Sie nur vertrauenswürdige Skripte, Skills und Dateien. Gewähren Sie nur bei Bedarf Zugriff auf `Home` und `External`.
 
-    **Grenzen der SSH-Sandbox**
-    Code in der Sandbox kann ohne Umweg über die Olares-Anmeldeseite auf interne Dienste zugreifen und Hermes Agent in Ihrem Namen steuern. Führen Sie nur vertrauenswürdige Skripte und Skills aus. Lassen Sie den Agenten keine Dateien aus unbekannten Quellen verarbeiten. Erlauben Sie den Zugriff auf Home und External nur bei Bedarf.
+    Die Sandbox kann ohne Olares-Anmeldeaufforderung auf private Netzwerke und Clusterdienste zugreifen.
 
-    Die App blockiert den Zugriff auf private Netzwerke, Clusterdienste und Olares-Endpunkte nicht.
+    **Anleitung zur Datenübertragung**
 
-    Lares: hermesagent → hermesagent2. Default to the English guide. Read drive/Data/hermesagent2/migration/README.md via Olares Files. Verify migrate.py against the market SHA256 before running. No extra Skill required. Use a 1200000 ms timeout.
-    MIGRATION_SHA256=86224ef8b6988b5d5500eedbf43951b52c58af1a3f8ec37e1508da48e4c7903a
+    Öffnen Sie `drive/Data/hermesagent2/migration/README.md` in Olares Files. Prüfen Sie vor dem Ausführen von `migrate.py`, ob die SHA-256-Prüfsumme des Skripts mit dem folgenden Wert übereinstimmt.
+
+    `MIGRATION_SHA256=ae1f47c1d9ef5c97bc4822b1dd8eb2e388f62bd39f0040605bd3e081f924d8c4`
   upgradeDescription: |
-    **1.0.1**
-    Die Migration prüft die App-ID und die Chat-Datenbank der ursprünglichen App unabhängig von der Chart-Version. Sichern Sie vor der Migration beide Apps.
+    **Wenn Sie Hermes Agent (Legacy) verwenden, müssen Sie Ihre Daten manuell übertragen.** Der neue Hermes Agent wird separat installiert und importiert keine Daten automatisch.
 
-    **1.0.0**
-    Eigenständige Installation mit eigenem Datenverzeichnis. Die Daten der bisherigen App werden weder automatisch importiert noch geändert.
+    [Versionshinweise 1.0.5](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5)

@@ -47,8 +47,9 @@ spec:
   upgradeDescription: |
     **0.1.12**
 
-    - Updated OpenTV to 0.1.12 with upstream fixes for English interface localization and OpenAI-compatible video model support.
-    - Switched the home template wall to built-in bilingual official templates for a consistent experience across languages.
+    - Initial release of OpenTV on Olares.
+    - Generate text, images, video, and speech through Olares Router.
+    - Explore built-in bilingual templates on the home page.
   developer: nexu-io
   website: https://github.com/nexu-io/opentv
   sourceCode: https://github.com/nexu-io/opentv
@@ -65,10 +66,10 @@ spec:
   - text: Apache-2.0
     url: https://github.com/nexu-io/opentv/blob/main/LICENSE
   runAsUser: true
-  requiredCpu: 0.2
-  limitedCpu: 4
-  requiredMemory: 512Mi
-  limitedMemory: 4Gi
+  requiredCpu: 220m
+  limitedCpu: 4500m
+  requiredMemory: 544Mi
+  limitedMemory: 4352Mi
   requiredDisk: 256Mi
   limitedDisk: 20Gi
   supportArch:

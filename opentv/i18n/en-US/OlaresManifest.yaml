@@ -22,5 +22,6 @@ spec:
   upgradeDescription: |
     **0.1.12**
 
-    - Updated OpenTV to 0.1.12 with upstream fixes for English interface localization and OpenAI-compatible video model support.
-    - Switched the home template wall to built-in bilingual official templates for a consistent experience across languages.
+    - Initial release of OpenTV on Olares.
+    - Generate text, images, video, and speech through Olares Router.
+    - Explore built-in bilingual templates on the home page.

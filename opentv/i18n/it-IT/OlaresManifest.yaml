@@ -22,5 +22,6 @@ spec:
   upgradeDescription: |
     **0.1.12**
 
-    - Aggiornato OpenTV alla versione 0.1.12 con correzioni ufficiali per la localizzazione dell'interfaccia in inglese e il supporto ai modelli video compatibili con OpenAI.
-    - La bacheca dei modelli nella schermata iniziale utilizza ora i modelli ufficiali bilingue integrati per un'esperienza coerente in tutte le lingue.
+    - Prima versione di OpenTV per Olares.
+    - Genera testi, immagini, video e voci con Olares Router.
+    - La pagina iniziale include modelli bilingui integrati.

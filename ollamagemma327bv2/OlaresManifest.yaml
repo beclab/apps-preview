@@ -11,6 +11,7 @@ metadata:
   version: '1.0.34'
   categories:
   - AI
+  - models
 sharedEntrances:
   - name: ollamagemma327bv2
     host: sharedentrances-api

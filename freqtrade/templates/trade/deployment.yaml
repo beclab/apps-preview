@@ -1,4 +1,3 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,7 +7,7 @@ metadata:
   name: freqtrade-spot
   namespace: "{{ .Release.Namespace }}"
 spec:
-  replicas: 1
+  replicas: {{ (index .Values.workloads "freqtrade-spot").replicaCount }}
   selector:
     matchLabels:
       io.kompose.service: freqtrade-spot
@@ -21,37 +20,14 @@ spec:
         io.kompose.service: freqtrade-spot
     spec:
       initContainers:
-        - name: init-chmod-data
-          image: "docker.io/beclab/aboveos-busybox:1.37.0"
-          env:
-            - name: CHART_USERSPACE_APPDATA
-              value: {{ .Values.userspace.appData | quote }}
-            - name: CHART_RELEASE_NAME
-              value: {{ .Release.Name | quote }}
-          command:
-            - sh
-            - "-c"
-            - |
-              echo "freqtrade-spot init: userspace.appData=[${CHART_USERSPACE_APPDATA}] hostPath base=.../freqtrade-spot (single level under Olares app data root; release=[${CHART_RELEASE_NAME}] for debug only)"
-              mkdir -p /data /config /strategies
-              chown -R 1000:1000 /data /config /strategies
-          volumeMounts:
-            - name: data
-              mountPath: /data
-            - name: config-dir
-              mountPath: /config
-            - name: strategies-dir
-              mountPath: /strategies
-          securityContext:
-            runAsUser: 0
         - name: init-seed-config-and-strategies
           image: "docker.io/beclab/aboveos-busybox:1.37.0"
           command:
             - sh
-            - "-c"
+            - "-ec"
             - |
-              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; chown 1000:1000 /config/config.json; fi
-              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; chown 1000:1000 /strategies/Strategy001.py; fi
+              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; fi
+              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; fi
           volumeMounts:
             - name: config-dir
               mountPath: /config
@@ -64,10 +40,22 @@ spec:
               mountPath: /tmp/default-strategies
               readOnly: true
           securityContext:
-            runAsUser: 0
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
       containers:
         - name: freqtrade
-          image: "docker.io/freqtradeorg/freqtrade:2026.3"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          image: "docker.io/freqtradeorg/freqtrade:2026.8"
           args:
             - "trade"
             - "--config"
@@ -168,7 +156,7 @@ metadata:
   name: freqtrade-future
   namespace: "{{ .Release.Namespace }}"
 spec:
-  replicas: 1
+  replicas: {{ (index .Values.workloads "freqtrade-future").replicaCount }}
   selector:
     matchLabels:
       io.kompose.service: freqtrade-future
@@ -181,37 +169,14 @@ spec:
         io.kompose.service: freqtrade-future
     spec:
       initContainers:
-        - name: init-chmod-data
-          image: "docker.io/beclab/aboveos-busybox:1.37.0"
-          env:
-            - name: CHART_USERSPACE_APPDATA
-              value: {{ .Values.userspace.appData | quote }}
-            - name: CHART_RELEASE_NAME
-              value: {{ .Release.Name | quote }}
-          command:
-            - sh
-            - "-c"
-            - |
-              echo "freqtrade-future init: userspace.appData=[${CHART_USERSPACE_APPDATA}] release=[${CHART_RELEASE_NAME}]"
-              mkdir -p /data /config /strategies
-              chown -R 1000:1000 /data /config /strategies
-          volumeMounts:
-            - name: data
-              mountPath: /data
-            - name: config-dir
-              mountPath: /config
-            - name: strategies-dir
-              mountPath: /strategies
-          securityContext:
-            runAsUser: 0
         - name: init-seed-config-and-strategies
           image: "docker.io/beclab/aboveos-busybox:1.37.0"
           command:
             - sh
-            - "-c"
+            - "-ec"
             - |
-              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; chown 1000:1000 /config/config.json; fi
-              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; chown 1000:1000 /strategies/Strategy001.py; fi
+              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; fi
+              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; fi
           volumeMounts:
             - name: config-dir
               mountPath: /config
@@ -224,10 +189,22 @@ spec:
               mountPath: /tmp/default-strategies
               readOnly: true
           securityContext:
-            runAsUser: 0
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
       containers:
         - name: freqtrade
-          image: "docker.io/freqtradeorg/freqtrade:2026.3"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          image: "docker.io/freqtradeorg/freqtrade:2026.8"
           args:
             - "trade"
             - "--config"
@@ -327,7 +304,7 @@ metadata:
   name: freqtrade-backtest
   namespace: "{{ .Release.Namespace }}"
 spec:
-  replicas: 1
+  replicas: {{ (index .Values.workloads "freqtrade-backtest").replicaCount }}
   selector:
     matchLabels:
       io.kompose.service: freqtrade-backtest
@@ -340,33 +317,14 @@ spec:
         io.kompose.service: freqtrade-backtest
     spec:
       initContainers:
-        - name: init-chmod-data
-          image: "docker.io/beclab/aboveos-busybox:1.37.0"
-          command:
-            - sh
-            - "-c"
-            - |
-              mkdir -p /data /config /strategies /freqtrade/user_data/data /freqtrade/user_data/logs /freqtrade/user_data/backtest_results
-              chown -R 1000:1000 /data /config /strategies /freqtrade/user_data
-          volumeMounts:
-            - name: data
-              mountPath: /data
-            - name: config-dir
-              mountPath: /config
-            - name: strategies-dir
-              mountPath: /strategies
-            - name: candle-data
-              mountPath: /freqtrade/user_data/data
-          securityContext:
-            runAsUser: 0
         - name: init-seed-config-and-strategies
           image: "docker.io/beclab/aboveos-busybox:1.37.0"
           command:
             - sh
-            - "-c"
+            - "-ec"
             - |
-              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; chown 1000:1000 /config/config.json; fi
-              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; chown 1000:1000 /strategies/Strategy001.py; fi
+              if [ ! -f /config/config.json ]; then cp /tmp/default-config/config.json /config/config.json; fi
+              if [ ! -f /strategies/Strategy001.py ]; then cp /tmp/default-strategies/Strategy001.py /strategies/Strategy001.py; fi
           volumeMounts:
             - name: config-dir
               mountPath: /config
@@ -379,10 +337,22 @@ spec:
               mountPath: /tmp/default-strategies
               readOnly: true
           securityContext:
-            runAsUser: 0
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
       containers:
         - name: freqtrade
-          image: "docker.io/freqtradeorg/freqtrade:2026.3"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          image: "docker.io/freqtradeorg/freqtrade:2026.8"
           args:
             - webserver
             - --config

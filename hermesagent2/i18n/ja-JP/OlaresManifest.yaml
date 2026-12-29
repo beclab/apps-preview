@@ -33,9 +33,17 @@ spec:
 
     Olares Filesで`drive/Data/hermesagent2/migration/README.md`を開きます。`migrate.py`を実行する前に、スクリプトのSHA-256が下記の値と一致することを確認してください。
 
-    `MIGRATION_SHA256=ae1f47c1d9ef5c97bc4822b1dd8eb2e388f62bd39f0040605bd3e081f924d8c4`
+    `MIGRATION_SHA256=701813f4d654cb15b1aba968eaaa1a238be601326957d09bb3cda6a39be4e28d`
 
   upgradeDescription: |
+    移行先の Chart のメジャーバージョンの制限を解除しました。対応する移行ツールを使用してください。
+
+    移行後に相対パスのチャット添付ファイルを開けない問題を修正しました。移行済みのファイルを再移行する必要はありません。未移行のファイルがある場合は旧アプリを残してください。
+
+    対応する作業ファイルと Web チャットの添付ファイルを移行します。SSH サンドボックスは /opt/data/live のコピーを読み取り専用で参照します。旧アプリとバックアップを保管してください。以前移行されなかった添付ファイルには元のファイルが必要です。
+
+    Lares は移行またはロールバックの前に確認カードを表示します。キャンセルすると両方のアプリがそのまま維持されます。プランの有効期限は 10 分です。ツールはチャット履歴を読み取りません。
+
     **Hermes Agent (Legacy)をお使いの方は、データを手動で移行してください。** 新しいHermes Agentは別のアプリとしてインストールされ、データは自動で移行されません。
 
     [リリースノート 1.0.5](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5)

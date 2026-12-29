@@ -33,9 +33,17 @@ spec:
 
     Apri `drive/Data/hermesagent2/migration/README.md` in Olares Files. Prima di eseguire `migrate.py`, verifica che lo SHA-256 dello script corrisponda al valore indicato di seguito.
 
-    `MIGRATION_SHA256=ae1f47c1d9ef5c97bc4822b1dd8eb2e388f62bd39f0040605bd3e081f924d8c4`
+    `MIGRATION_SHA256=701813f4d654cb15b1aba968eaaa1a238be601326957d09bb3cda6a39be4e28d`
 
   upgradeDescription: |
+    La migrazione supporta altre versioni principali del chart di destinazione. Usa il pacchetto di migrazione corrispondente.
+
+    Corregge l’apertura degli allegati con percorsi relativi dopo la migrazione. I file già importati non richiedono una nuova migrazione. Conserva la vecchia app se mancano dei file.
+
+    Importa i documenti compatibili e gli allegati della chat web. La sandbox SSH legge le copie in /opt/data/live. Conserva la vecchia app e il backup. Per gli allegati ignorati servono gli originali.
+
+    Lares mostra una scheda di conferma prima della migrazione o del ripristino. Annulla lascia entrambe le app invariate. Il piano scade dopo 10 minuti. Lo strumento non legge i file delle chat.
+
     **Se usi Hermes Agent (Legacy), devi trasferire i dati manualmente.** Il nuovo Hermes Agent si installa separatamente e non importa i dati automaticamente.
 
     [Note di rilascio 1.0.5](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5)

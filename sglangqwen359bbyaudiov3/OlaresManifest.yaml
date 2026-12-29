@@ -39,7 +39,7 @@ spec:
   onlyAdmin: true
   versionName: 'cyankiwi/Qwen3.5-9B-AWQ-4bit'
   upgradeDescription: |
-    v1.0.8: The SGLang engine now runs without root privileges. Model files and settings stay in place. The first start after upgrading may take longer while the engine rebuilds its compilation cache.
+    v1.0.8: Requires Olares 1.12.7 or later. The engine, Model Console and settings migration all run as a non-root user. Model files and settings stay in place. The first start after upgrading may take longer while the engine rebuilds its compilation cache.
 
     v1.0.7: Run setup as a normal user. The root permission-fix step is removed, and runtime-state migration now runs as user 1000. Existing models, settings and the shared model cache are kept.
   fullDescription: |
@@ -124,7 +124,7 @@ options:
   templateOnly: false
   dependencies:
     - name: olares
-      version: '>=1.12.6-0'
+      version: '>=1.12.7-0'
       type: system
 envs:
   # Model is preset for this app; these values are fixed and not user-editable.

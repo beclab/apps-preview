@@ -4,7 +4,7 @@ metadata:
 
 spec:
   upgradeDescription: |
-    v1.0.8: El motor SGLang ahora se ejecuta sin privilegios de root. Se conservan los archivos del modelo y la configuración. El primer inicio tras la actualización puede tardar más mientras se regenera la caché de compilación.
+    v1.0.8: Requiere Olares 1.12.7 o posterior. El motor, la consola del modelo y la migración de la configuración se ejecutan sin privilegios de root. Se conservan los archivos del modelo y la configuración. El primer inicio tras la actualización puede tardar más mientras se regenera la caché de compilación.
 
     v1.0.7: La configuración se ejecuta ahora como usuario normal. Se elimina el paso de corrección de permisos como root y la migración del estado de ejecución se ejecuta como usuario 1000. Se conservan los modelos, la configuración y la caché de modelos compartida existentes.
   fullDescription: |

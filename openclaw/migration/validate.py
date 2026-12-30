@@ -1362,10 +1362,28 @@ def publish(status, **details):
     os.replace(f.name, "/inbox/result.json")
 
 
+def update_attachment_hints():
+    # 1.0.4 users already have a verified profile and an SSH workspace.
+    # Only patch the active import, once. A crash before the marker is safe
+    # because the SQLite transaction only matches legacy absolute paths.
+    marker = live / ".attachment-hints-v1"
+    if marker.exists():
+        return
+    try:
+        subprocess.run(
+            ["node", "/check/attachments.mjs"], cwd=live, check=True,
+            timeout=90, stderr=subprocess.DEVNULL,
+        )
+        put(marker, details["id"], as_json=False)
+    except (OSError, subprocess.SubprocessError):
+        print("Attachment hints unchanged or incomplete. Will retry on next startup.", flush=True)
+
+
 details = json.loads((live / ".migration.json").read_text())
 if details["id"] != (live / ".offline-id").read_text():
     raise ValueError("migration id mismatch")
 if (live / ".verified").exists():
+    update_attachment_hints()
     if (live / ".transfer").exists():
         shutil.rmtree(live / ".transfer")
     publish("IMPORTED", **details)
@@ -1415,6 +1433,37 @@ def ready(home):
                 raise
 
 
+def prepare_workspace():
+    # OpenClaw seeds SSH once per scope. A destination that has already chatted
+    # has a populated scope. Keep that scope intact for rollback.
+    code = details["id"]
+    if not re.fullmatch("[0-9a-f]{64}", code):
+        raise ValueError("invalid import id")
+    config = live / "openclaw.json"
+    cfg = read_json(config)
+    sandbox = cfg["agents"]["defaults"]["sandbox"]
+    if sandbox.get("backend") == "ssh":
+        sandbox["ssh"]["workspaceRoot"] = "/home/sandbox/import-" + code[:20]
+        put(config, cfg)
+
+    # History resolves media://inbound/<id> inside the private state directory.
+    # The SSH read tool can only see the workspace. Keep independent copies.
+    workspace = live / "workspace"
+    uploads = workspace / "olares-inbound-transfer"
+    if not uploads.is_dir():
+        return
+    media = live / "media"
+    if uploads.is_symlink() or media.is_symlink():
+        raise ValueError("unsafe inbound directory")
+    media.mkdir(exist_ok=True)
+    inbound = media / "inbound"
+    uploads.rename(inbound)
+    target = workspace / "imported-attachments"
+    if target.exists() or target.is_symlink():
+        target = workspace / ("imported-attachments-" + code[:20])
+    shutil.copytree(inbound, target)
+
+
 def check():
     if not (live / "state/openclaw.sqlite").is_file():
         print("Initializing clean global store", flush=True)
@@ -1429,6 +1478,8 @@ def check():
             (temp / "client").rename(live / "client")
             (temp / "state").rename(live / "state")
     restore_assets(live, details)
+    prepare_workspace()
+    update_attachment_hints()
     print("Opening migrated history", flush=True)
     if ready(live) is False:
         defer_discord(live, details)

@@ -33,9 +33,19 @@ spec:
 
     Ouvrez `drive/Data/openclaw/migration/README.md` dans Olares Files. Avant d’exécuter `migrate.py`, vérifiez que l’empreinte SHA-256 du script correspond à la valeur ci-dessous.
 
-    `MIGRATION_SHA256=630356665dc4700b9c2af83e803fff51d18b6e407d6eb6e5f26495e0a8f0fec4`
+    `MIGRATION_SHA256=f2083c594522b5e290a350f92907352e5a44b70e116fa2c3cb42f70cc9813cfc`
 
   upgradeDescription: |
+    La migration accepte d’autres versions majeures du chart cible. Utilisez le kit de migration correspondant.
+
+    L’agent principal et le bac à sable SSH partagent le même espace de travail. Faites une sauvegarde avant la mise à jour. Les fichiers de mémoire pris en charge sont récupérés dans l’ancien bac à sable. En cas de conflit, les copies personnalisées de la passerelle sont conservées dans agent/live/workspace-before-ssh. Les autres fichiers restent à leur emplacement initial.
+
+    Les conversations migrées utilisent des chemins relatifs à l’espace de travail pour les pièces jointes prises en charge. Les imports existants sont mis à jour au démarrage. Conservez les originaux et la sauvegarde.
+
+    Chaque import conserve les pièces jointes compatibles dans media/inbound. Une copie se trouve dans imported-attachments. Gardez l’ancienne application et une sauvegarde. Les fichiers omis précédemment ne sont pas récupérés automatiquement.
+
+    Lares affiche une carte de confirmation avant la migration ou le retour en arrière. Annuler laisse les deux applications intactes. Le plan expire après 10 minutes. L’outil ne lit pas les fichiers de discussion.
+
     **Si vous utilisez OpenClaw (Legacy), vous devez transférer vos données manuellement.** Le nouveau OpenClaw s’installe séparément et n’importe pas vos données automatiquement.
 
     [Notes de version 2026.12.13](https://github.com/openclaw/openclaw/releases/tag/v2026.12.13)

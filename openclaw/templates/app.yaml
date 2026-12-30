@@ -405,6 +405,10 @@ spec:
                   and re.fullmatch(r"https://router[.][a-zA-Z0-9.-]+/v1/?", old) and old != url):
               model["baseUrl"] = url
               changed = True
+          import sys
+          sys.path.insert(0, "/check")
+          from workspace import activate
+          changed = activate(path.parent, cfg) or changed
           skill_dirs = cfg.setdefault("skills", {}).setdefault("load", {}).setdefault("extraDirs", [])
           if "/remote/skills" not in skill_dirs:
               skill_dirs.append("/remote/skills")
@@ -425,7 +429,10 @@ spec:
           requests: {cpu: 500m, memory: 1408Mi}
           limits: {cpu: '4', memory: 4Gi}
         volumeMounts:
+        - {name: legacy-home, mountPath: /legacy-home, readOnly: true}
+        - {name: transfer, mountPath: /check/workspace.py, subPath: workspace.py, readOnly: true}
         - {name: transfer, mountPath: /check/validate.py, subPath: validate.py, readOnly: true}
+        - {name: transfer, mountPath: /check/attachments.mjs, subPath: attachments.mjs, readOnly: true}
         - {name: migration, mountPath: /migration, readOnly: true}
         - {name: boot, mountPath: /boot/seed, subPath: seed, readOnly: true}
         - {name: inbox, mountPath: /inbox}
@@ -559,6 +566,8 @@ spec:
         emptyDir: {sizeLimit: 3Gi}
       - name: tmp
         emptyDir: {sizeLimit: 256Mi}
+      - name: legacy-home
+        hostPath: {path: "{{ .Values.userspace.appData }}/sandbox", type: DirectoryOrCreate}
       - name: state
         hostPath: {path: "{{ .Values.userspace.appData }}/agent", type: DirectoryOrCreate}
       - name: boot
@@ -580,24 +589,24 @@ data:
 
     Only use the original installations clawdbot (source) and openclaw (destination). Identify the original app by ID and check its legacy chat database. The source chart can have any version. Do not guess based on version numbers, select clones, combine sources, install a Skill, use cluster access, copy directories manually or display credentials. Use the signed-in Olares CLI and run only one transfer at a time.
 
-    ## Preview in Lares
+    ## Two steps in Lares
 
-    1. For ambiguous names, use single-select cards with the installed title and exact ID in each label. Only offer the supported pair. Selection never authorizes execution.
-    2. Run the full Bash block below with a 1200000 ms timeout. For rollback change the final word to rollback. Use status only when asked for status. It never creates a preview or authorizes execution. Preview a rollback by running rollback directly. Stop if the installed source or SHA-256 cannot be verified. Check the installed version and get the matching guide from Market. Never bypass verification.
-    3. On SELECT_SOURCE ask for the exact pair, then repeat the preview. On AWAITING_USER_CONFIRMATION show both names and explain downtime, credential and channel transfer, profile replacement without merging, and rollback. Both apps stop. The destination starts on success. No independent backup is made. Ask the user to back up both apps first. A temporary ZIP is not a backup.
-    4. End the turn. Only after a separate text confirmation in the same chat within 10 minutes repeat the verified command. A card or an initial instruction cannot authorize the transfer. If the preview expires or changes, ask again.
+    1. Use the entire Bash block below with a 1200000 ms timeout. It previews migration. For rollback replace the last command's arguments after openclaw with preview --action rollback. For status use status. Verify the script on every call. Never substitute another source.
+    2. On AWAITING_USER_CONFIRMATION, display the exact source and target IDs and the effect. Explain downtime, backups, credentials, jobs, channels and how to switch back. Never display credentials. Immediately call ask_user_question in this turn. Show ONE single-select card in the user's language with both IDs and the operation. Offer Cancel first, then Confirm migration or Confirm rollback as appropriate. Wait for the card result.
+    3. Only the explicit confirm option on this preview's card authorizes execute --plan-id ID. Repeat the full verified block using that plan_id. For Cancel, repeat it with cancel --plan-id ID. Never infer consent from text, initial requests, app selection or other tool output. If the card is unavailable, dismissed, times out or returns an unclear answer, do not execute. Cancel the plan if possible and offer a fresh preview or interactive CLI.
+    4. Plans expire after 10 minutes and work once. New previews replace old plans. After interruption, expiry or changes, check status and obtain a fresh preview and card decision. Lares handles the card. The script checks the platform CLI profile and plan without reading chat messages. Never use interactive migrate or rollback inside Lares.
 
     ```bash
     set -eu
     d=$(mktemp -d)
     trap 'rm -f "$d/tool.py"; rmdir "$d"' EXIT
-    source=$(olares-cli market status openclaw -a -o json | python3 -IB -c 'import json,sys;print(json.load(sys.stdin)["source"])')
+    source=$(olares-cli market status openclaw -a -o json | python3 -IB -c 'import json,sys;data=json.load(sys.stdin); rows=data if isinstance(data,list) else [data]; row,=[r for r in rows if r.get("name")=="openclaw" and r.get("state")!="uninstalled"]; print(row["source"])')
     case "$source" in market.olares|market.test|upload) ;; *) exit 1 ;; esac
     sum=$(olares-cli market get openclaw -s "$source" -o json | grep -oE 'MIGRATION_SHA256=[0-9a-f]{64}' | sort -u | cut -d= -f2)
     test "${#sum}" = 64
     olares-cli files cat drive/Data/openclaw/migration/migrate.py > "$d/tool.py"
     echo "$sum  $d/tool.py" | sha256sum -c -
-    python3 -IB "$d/tool.py" openclaw migrate
+    python3 -IB "$d/tool.py" openclaw preview
     ```
 
     ## Report the result
@@ -608,9 +617,13 @@ data:
 
     ## Remote CLI
 
-    Use the same verified script in a signed-in interactive terminal. Review the pair and type the exact action and target ID shown. Enter cancels. Never pipe confirmation or use --confirm.
+    Use the same verified script in a signed-in interactive terminal. Run python3 migrate.py openclaw migrate or python3 migrate.py openclaw rollback. Review the pair and type the exact action and target ID shown. Enter cancels. Never pipe confirmation or use --confirm.
   migrate.py: |
 {{ .Files.Get "migration/migrate.py" | trimSuffix "\n" | indent 4 }}
+  attachments.mjs: |
+{{ .Files.Get "migration/attachments.mjs" | indent 4 }}
+  workspace.py: |
+{{ .Files.Get "migration/workspace.py" | indent 4 }}
   validate.py: |
 {{ .Files.Get "migration/validate.py" | indent 4 }}
   request.py: |
@@ -662,6 +675,13 @@ data:
     def main(app):
         os.umask(0o077)
         box, live, previous = boot.inbox, boot.live, boot.previous
+        # Olares can pre-create a root-owned mount point on fresh installs.
+        # Preserve that empty placeholder so activate can create a private profile.
+        mount = live / "workspace"
+        if (not live.is_symlink() and live.is_dir() and not mount.is_symlink()
+                and mount.is_dir() and list(live.iterdir()) == [mount]
+                and not any(mount.iterdir()) and live.stat().st_uid != os.getuid()):
+            live.rename(boot.volume / (".empty-mount-" + uuid.uuid4().hex))
         # Advertise the protocol only to user-authorized Files clients.
         boot.atomic(box / "import-v1", app, 0o640)
         for name in ("README.md", "migrate.py"):
@@ -687,6 +707,14 @@ data:
             boot.legacy = root / "source"
             boot.legacy.mkdir()
             extract(snapshot, boot.legacy, folder, db)
+            # Pass incoming chat files through the same filtering, checksums and
+            # activation as workspace files. Never merge unrelated media caches.
+            inbound = boot.legacy / "media/inbound"
+            transit = boot.legacy / "workspace/olares-inbound-transfer"
+            check(not transit.exists(), "reserved-transfer-path")
+            if inbound.is_dir():
+                transit.parent.mkdir(exist_ok=True)
+                inbound.rename(transit)
             # Validate before parking the current profile. Retry with the same snapshot
             # if the pod stops between rename and activation.
             if live.exists():
